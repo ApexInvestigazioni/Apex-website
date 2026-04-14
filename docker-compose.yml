@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: apex-website
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./assets:/var/www/html/assets
+    environment:
+      - PHP_INI_DIR=/usr/local/etc/php
